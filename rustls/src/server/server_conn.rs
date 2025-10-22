@@ -172,6 +172,7 @@ pub struct ClientHello<'a> {
     /// [certificate_authorities]: https://datatracker.ietf.org/doc/html/rfc8446#section-4.2.4
     pub(super) certificate_authorities: Option<&'a [DistinguishedName]>,
     pub(super) named_groups: Option<&'a [NamedGroup]>,
+    pub(super) random: Vec<u8>,
 }
 
 impl<'a> ClientHello<'a> {
@@ -179,6 +180,7 @@ impl<'a> ClientHello<'a> {
         input: &'a ClientHelloInput<'a>,
         sni: Option<&'a DnsName<'static>>,
         version: ProtocolVersion,
+        client_random: Vec<u8>,
     ) -> Self {
         Self {
             server_name: sni.map(Cow::Borrowed),
@@ -205,7 +207,14 @@ impl<'a> ClientHello<'a> {
                 .client_hello
                 .named_groups
                 .as_deref(),
+            random: client_random,
         }
+    }
+
+
+    /// Get the client random.
+    pub fn random(&self) -> &Vec<u8> {
+        &self.random
     }
 
     /// Get the server name indicator.
@@ -1126,6 +1135,7 @@ impl Accepted {
                 .certificate_authority_names
                 .as_deref(),
             named_groups: payload.named_groups.as_deref(),
+            random: payload.random.0.to_vec(),
         };
 
         trace!("Accepted::client_hello(): {ch:#?}");

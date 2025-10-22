@@ -292,6 +292,7 @@ mod sni_resolver {
                         cipher_suites: &[],
                         certificate_authorities: None,
                         named_groups: None,
+                        random: alloc::vec![0; 32],
                     })
                     .is_err()
             );
@@ -314,6 +315,7 @@ mod sni_resolver {
                         cipher_suites: &[],
                         certificate_authorities: None,
                         named_groups: None,
+                        random: alloc::vec![0; 32],
                     })
                     .is_err()
             );

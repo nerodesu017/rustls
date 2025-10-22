@@ -398,7 +398,7 @@ impl ExpectClientHello {
         let credentials = self
             .config
             .cert_resolver
-            .resolve(&ClientHello::new(&input, cx.data.sni.as_ref(), T::VERSION))
+            .resolve(&ClientHello::new(&input, cx.data.sni.as_ref(), T::VERSION, input.client_hello.random.0.to_vec()))
             .map_err(|err| {
                 cx.common
                     .send_fatal_alert(AlertDescription::HandshakeFailure, err)
